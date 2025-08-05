@@ -1,0 +1,41 @@
+recipes = {
+    "Grilled Cheese Sandwich": {"bread", "cheese", "butter"},
+    "Spaghetti": {"spaghetti", "tomato sauce", "garlic"},
+    "Omelette": {"eggs", "cheese", "milk", "salt", "pepper"},
+    "Pancakes": {"flour", "milk", "eggs", "baking powder", "sugar"},
+    "Peanut Butter & Jelly Sandwich": {"bread", "peanut butter", "jelly"},
+    "Tuna Salad": {"tuna", "mayonnaise", "celery", "onion"},
+    "Fried Rice": {"rice", "egg", "carrot", "peas", "soy sauce"},
+    "Avocado Toast": {"bread", "avocado", "salt", "pepper"},
+    "Fruit Smoothie": {"banana", "strawberry", "yogurt", "milk"},
+    "Chicken Stir Fry": {"chicken", "broccoli", "soy sauce", "garlic", "carrot"},
+}
+
+def find_recipes(available_ingredients):
+    available_set = set(ingredient.lower().strip() for ingredient in available_ingredients)
+    matched_recipes = []
+
+    for recipe, ingredients in recipes.items():
+        if ingredients.issubset(available_set):
+            matched_recipes.append(recipe)
+
+    return matched_recipes
+
+def main():
+    print("Welcome to Smart Pantry!")
+    print("Enter the ingredients you have (comma-separated):")
+    user_input = input("Ingredients: ")
+    
+    available_ingredients = user_input.split(",")
+    suggestions = find_recipes(available_ingredients)
+
+    if suggestions:
+        print("\nYou can make:")
+        for recipe in suggestions:
+            print(f"- {recipe}")
+    else:
+        print("\nSorry, no full recipe matches found.")
+        print("Try adding more ingredients or check spelling.")
+
+if __name__ == "__main__":
+    main()
